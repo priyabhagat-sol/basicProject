@@ -1,0 +1,131 @@
+
+        /* Basic Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #000;
+        }
+
+        /* Task Titles */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 { color: #FFFF00; font-size: 3rem; margin-bottom: 10px; }
+        .header h2 { color: #FF9F43; font-size: 1.8rem; }
+
+        /* Navigation Bar */
+        .navigation {
+            width: 400px;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .navigation ul {
+            display: flex;
+            width: 350px;
+            list-style: none;
+            justify-content: space-between;
+        }
+
+        .navigation ul li {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            z-index: 1;
+        }
+
+        /* Anchor Tag ko button ki tarah use karenge */
+        .navigation ul li a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            outline: none; /* Focus outline hatane ke liye */
+        }
+
+        .icon {
+            font-size: 1.5em;
+            color: #333;
+            transition: 0.5s;
+        }
+
+        .text {
+            position: absolute;
+            font-size: 0.75em;
+            color: #333;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.5s;
+        }
+
+        /* BEGINNER ANIMATION: Click/Focus hone par */
+        /* Jab hum kisi icon par click karke rakhte hain ya focus karte hain */
+        .navigation ul li a:focus .icon {
+            transform: translateY(-35px);
+            color: #fff;
+        }
+
+        .navigation ul li a:focus .text {
+            opacity: 1;
+            transform: translateY(15px);
+        }
+
+        /* Simple Indicator Logic (Har Li ke andar ek circle) */
+        /* Is bar humne indicator ko alag se transform nahi kiya, balki har li ke andar rakha hai */
+        .indicator {
+            position: absolute;
+            top: -35px;
+            left: 0;
+            width: 70px;
+            height: 70px;
+            background: #FF5733;
+            border-radius: 50%;
+            border: 6px solid #000;
+            z-index: -1;
+            opacity: 0; /* Default me hidden */
+            transition: 0.5s;
+        }
+
+        /* Jab Anchor Focus ho tab indicator dikhe */
+        .navigation ul li a:focus + .indicator {
+            opacity: 1;
+        }
+
+        /* Curve look ke liye corners */
+        .indicator::before, .indicator::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: transparent;
+        }
+        .indicator::before {
+            left: -22px;
+            border-top-right-radius: 20px;
+            box-shadow: 1px -10px 0 0 #000;
+        }
+        .indicator::after {
+            right: -22px;
+            border-top-left-radius: 20px;
+            box-shadow: -1px -10px 0 0 #000;
+        }
